@@ -1,7 +1,7 @@
 # Arquitetura Modular de Abstração de Hardware
 
 > [!NOTE]
-> Procurando a versão em inglês? [Leia aqui](../profile/README.md).
+> Looking for the English version? [Read it here](../README.md).
 
 A Modular Hardware Abstraction Architecture (**MHAA**) é um estudo arquitetural em C++ voltado para software embarcado. O projeto explora uma abordagem modular e em camadas para abstração de hardware e portabilidade em nível de código-fonte entre microcontroladores compatíveis.
 
