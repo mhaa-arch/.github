@@ -9,9 +9,9 @@ O projeto estuda como conceitos arquiteturais estabelecidos, templates de C++ e 
 
 ## Objetivos
 
-- **Abstração de hardware em camadas:** organizar o software desde as definições específicas de hardware e os adapters de MCU, passando pelos contratos de periféricos e módulos reutilizáveis do Core, até as APIs da aplicação.
+- **Abstração de hardware em camadas:** organizar o software desde as definições específicas de hardware e os adapters de MCU, passando pelos Peripheral Contracts e módulos reutilizáveis do Core, até as APIs da aplicação.
 - **Compatibilidade entre microcontroladores:** explorar a portabilidade em nível de código-fonte entre microcontroladores que disponibilizam capacidades compatíveis.
-- **Componentes reutilizáveis:** manter funcionalidades comuns de periféricos em módulos independentes do Core, com Contracts claramente definidos.
+- **Componentes reutilizáveis:** manter funcionalidades comuns de periféricos em módulos independentes do Core, com Peripheral Contracts claramente definidos.
 - **Abstração híbrida em C++:** combinar templates e interfaces virtuais puras, utilizando especialização em tempo de compilação e polimorfismo em tempo de execução quando cada abordagem for adequada.
 - **Dependências bem definidas:** separar as implementações específicas de hardware das funcionalidades reutilizáveis e tornar explícita a composição dos componentes.
 
@@ -19,26 +19,26 @@ O projeto estuda como conceitos arquiteturais estabelecidos, templates de C++ e 
 
 ```mermaid
 graph TD
-    APP[Application] --> DEV[Devices]
-    DEV --> CORE[Core]
-    DEV --> ADAPTER[MCU Adapter]
+    APP[Application] --> COMPOSITION[MCU Composition Layer]
+    COMPOSITION --> CORE[Core]
+    COMPOSITION --> ADAPTER[MCU Adapter]
     CORE --> CONTRACT[Peripheral Contract]
     ADAPTER --> CONTRACT
     ADAPTER --> HW[Hardware Definitions]
 ```
 
 > [!NOTE]
-> As setas representam dependências de código, não uma sequência de etapas em tempo de execução. O Core e o MCU Adapter dependem do mesmo Contract. O Contract define um limite de abstração, não um objeto separado pelo qual toda operação precisa passar.
+> As setas representam dependências de código, não uma sequência de etapas em tempo de execução. O Core e o MCU Adapter dependem do mesmo Peripheral Contract. O Peripheral Contract define um limite de abstração, não um objeto separado pelo qual toda operação precisa passar.
 
 ### Componentes
 
 | Componente | Responsabilidade |
 |---|---|
 | **Application** | Contém a lógica do firmware e utiliza as APIs disponíveis no Core. |
-| **Devices** | Atua como Composition Root, selecionando o microcontrolador-alvo e conectando os módulos necessários do Core e seus adapters. |
+| **MCU Composition Layer** | Atua como Composition Root, selecionando o MCU-alvo, instanciando os módulos Core e os MCU Adapters necessários e conectando suas dependências para compor a interface do MCU disponibilizada à aplicação. |
 | **Core** | Fornece operações reutilizáveis de periféricos sem depender dos registradores do MCU. |
-| **Contracts** | Definem as interfaces dos periféricos e o comportamento esperado de suas implementações. |
-| **MCU Adapters** | Implementam os Contracts para um microcontrolador específico. |
+| **Peripheral Contract** | Define a interface e o comportamento esperado das implementações de um periférico. |
+| **MCU Adapters** | Implementam Peripheral Contracts para um microcontrolador específico. |
 | **Hardware Definitions** | Descrevem registradores, pinos, mapeamentos e capacidades específicas do hardware. |
 
 ## Fundamentos de Projeto
@@ -47,18 +47,18 @@ A MHAA combina seis conceitos arquiteturais estabelecidos:
 
 | Conceito | Papel na MHAA |
 |---|---|
-| **Arquitetura em Camadas (Layered Architecture)** | Separa a lógica da aplicação, a composição, as funcionalidades reutilizáveis, os contratos e o código específico de hardware. |
-| **Portas e Adaptadores (Ports and Adapters)** | Utiliza os Contracts como portas e as implementações específicas de cada MCU como adapters. |
+| **Arquitetura em Camadas (Layered Architecture)** | Separa a lógica da aplicação, a composição, as funcionalidades reutilizáveis, os Peripheral Contracts e o código específico de hardware. |
+| **Portas e Adaptadores (Ports and Adapters)** | Utiliza os Peripheral Contracts como portas e as implementações específicas de cada MCU como adapters. |
 | **SOLID** | Orienta a definição de responsabilidades, o projeto de interfaces, a substituibilidade e a direção das dependências. |
 | **Camada de Abstração de Hardware (Hardware Abstraction Layer - HAL)** | Fornece APIs consistentes para as capacidades de hardware suportadas por cada microcontrolador-alvo. |
-| **Raiz de Composição (Composition Root)** | Centraliza a seleção do microcontrolador-alvo e a composição das dependências em Devices. |
-| **Arquitetura Modular (Modular Architecture)** | Organiza as funcionalidades em componentes independentes, incluindo módulos separados de Core e Contracts. |
+| **Raiz de Composição (Composition Root)** | Centraliza a seleção do MCU-alvo e a composição das dependências na MCU Composition Layer. |
+| **Arquitetura Modular (Modular Architecture)** | Organiza as funcionalidades em componentes independentes, incluindo módulos separados de Core e Peripheral Contracts. |
 
 Esses são conceitos e práticas estabelecidos. A MHAA estuda como eles podem ser combinados e aplicados ao desenvolvimento de software embarcado em C++.
 
 ## Implementação e Validação
 
-Atualmente, o projeto disponibiliza módulos básicos do Core e seus respectivos Contracts para capacidades comuns de periféricos. Os componentes atuais concentram-se em funcionalidades fundamentais, em vez de recursos complexos de periféricos.
+Atualmente, o projeto disponibiliza módulos básicos do Core e seus respectivos Peripheral Contracts para capacidades comuns de periféricos. Os componentes atuais concentram-se em funcionalidades fundamentais, em vez de recursos complexos de periféricos.
 
 A próxima etapa consiste em desenvolver adapters específicos para cada MCU e validar a arquitetura nas seguintes plataformas:
 
@@ -78,7 +78,7 @@ A clareza arquitetural e a portabilidade em nível de código-fonte orientam o d
 A MHAA explora uma abordagem híbrida para abstração em C++:
 
 - **Templates** fornecem especialização em tempo de compilação quando isso é útil.
-- **Interfaces virtuais puras** definem contratos em tempo de execução e permitem a substituição de implementações.
+- **Interfaces virtuais puras** definem Peripheral Contracts em tempo de execução e permitem a substituição de implementações.
 - **Módulos do Core** utilizam essas abstrações para manter o comportamento reutilizável dos periféricos independente de um MCU específico.
 
 O uso de memória e a sobrecarga em tempo de execução continuam sendo considerações relevantes de projeto. Entretanto, evitar o paradigma orientado a objetos ou a chamada de funções virtuais não é um objetivo absoluto. O projeto avalia essas escolhas considerando clareza, modularidade e portabilidade.
