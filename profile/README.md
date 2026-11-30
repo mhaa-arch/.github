@@ -63,9 +63,13 @@ These are established practices. MHAA studies how they can be combined and appli
 
 ## Implementation and Validation
 
-The project currently provides basic Core modules and their corresponding Peripheral Contracts for common peripheral capabilities. The current components focus on foundational functionality rather than complex peripheral features.
+The project already provides basic Core modules and their corresponding Peripheral Contracts for common peripheral capabilities.
 
-The next stage is to develop MCU-specific adapters and validate the architecture across the following targets:
+Development is currently focused on mapping the hardware characteristics of selected microcontrollers and implementing their corresponding MCU Adapters.
+
+This stage involves identifying registers, pins, mappings, and hardware-specific capabilities for each microcontroller, while developing adapters that implement the Peripheral Contracts and connect reusable Core functionality to the corresponding hardware.
+
+After this stage, the next objective will be to integrate the components through the MCU Composition Layer and proceed with architectural validation across the following planned targets:
 
 - **ATmega328P**
 - **ATmega2560**
@@ -74,7 +78,7 @@ The next stage is to develop MCU-specific adapters and validate the architecture
 - **ESP32**
 
 > [!IMPORTANT]
-> These are planned validation targets. Their inclusion does not mean that adapters or complete hardware support are already available.
+> These are the planned targets for development and validation. Including a platform in this list does not mean that its adapter or complete hardware support has already been implemented.
 
 ## Design Priorities
 
