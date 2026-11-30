@@ -61,11 +61,16 @@ A MHAA combina seis conceitos arquiteturais estabelecidos:
 
 Esses são conceitos e práticas estabelecidos. A MHAA estuda como eles podem ser combinados e aplicados ao desenvolvimento de software embarcado em C++.
 
+
 ## Implementação e Validação
 
-Atualmente, o projeto disponibiliza módulos básicos do Core e seus respectivos Peripheral Contracts para capacidades comuns de periféricos. Os componentes atuais concentram-se em funcionalidades fundamentais, em vez de recursos complexos de periféricos.
+O projeto já conta com módulos básicos do Core e seus respectivos Peripheral Contracts para capacidades comuns de periféricos.
 
-A próxima etapa consiste em desenvolver adapters específicos para cada MCU e validar a arquitetura nas seguintes plataformas:
+Atualmente, o desenvolvimento está concentrado no mapeamento das características de hardware dos microcontroladores selecionados e na implementação dos respectivos MCU Adapters.
+
+Essa etapa envolve identificar registradores, pinos, mapeamentos e capacidades específicas de cada microcontrolador, desenvolvendo adapters que implementem os Peripheral Contracts e conectem as funcionalidades reutilizáveis do Core ao hardware correspondente.
+
+Após essa etapa, o próximo objetivo será integrar os componentes por meio da MCU Composition Layer e avançar para a validação da arquitetura nas seguintes plataformas:
 
 - **ATmega328P**
 - **ATmega2560**
@@ -74,7 +79,7 @@ A próxima etapa consiste em desenvolver adapters específicos para cada MCU e v
 - **ESP32**
 
 > [!IMPORTANT]
-> Essas são plataformas previstas para validação. Sua inclusão não significa que os adapters ou o suporte completo de hardware já estejam disponíveis.
+> Essas são as plataformas previstas para desenvolvimento e validação. A inclusão de uma plataforma nesta lista não significa que seu adapter ou suporte completo de hardware já esteja implementado.
 
 ## Prioridades de Projeto
 
