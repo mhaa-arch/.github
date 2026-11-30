@@ -1,5 +1,10 @@
 # Arquitetura Modular de Abstração de Hardware
 
+![Arquitetura e Core Contracts](https://img.shields.io/badge/Arquitetura%20e%20Core%20Contracts-Conclu%C3%ADdo-2ea44f?style=flat-square)
+![Mapeamento de Hardware e MCU Adapters](https://img.shields.io/badge/Mapeamento%20de%20Hardware%20e%20MCU%20Adapters-Em%20andamento-1f6feb?style=flat-square)
+![MCU Composition e Integração](https://img.shields.io/badge/MCU%20Composition%20e%20Integra%C3%A7%C3%A3o-Planejado-6e7781?style=flat-square)
+![Validação entre MCUs](https://img.shields.io/badge/Valida%C3%A7%C3%A3o%20entre%20MCUs-Planejado-6e7781?style=flat-square)
+
 > [!NOTE]
 > Looking for the English version? [Read it here](../README.md).
 
