@@ -1,5 +1,10 @@
 # Modular Hardware Abstraction Architecture
 
+![Architecture and Core Contracts](https://img.shields.io/badge/Architecture%20%26%20Core%20Contracts-Completed-2ea44f?style=flat-square)
+![Hardware Mapping and MCU Adapters](https://img.shields.io/badge/Hardware%20Mapping%20%26%20MCU%20Adapters-In%20Progress-1f6feb?style=flat-square)
+![MCU Composition and Integration](https://img.shields.io/badge/MCU%20Composition%20%26%20Integration-Planned-6e7781?style=flat-square)
+![Cross-MCU Validation](https://img.shields.io/badge/Cross--MCU%20Validation-Planned-6e7781?style=flat-square)
+
 > [!NOTE]
 > Looking for the Brazilian Portuguese version? [Read it here](./PT-BR/README.md).
 
